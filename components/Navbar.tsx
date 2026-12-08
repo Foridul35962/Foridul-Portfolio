@@ -70,7 +70,7 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="https://drive.google.com/file/d/1fFoQUPK7s3ziI0fDQz1RVue6MMkZolbe/view?usp=sharing"
+              href="https://drive.google.com/file/d/1-1YmCW38BaFg3UC_fOlPJkCryD90pw5T/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-indigo-500/25"
@@ -113,7 +113,7 @@ export default function Navbar() {
                   </motion.a>
                 ))}
                 <a
-                  href="https://drive.google.com/your-cv-link"
+                  href="https://drive.google.com/file/d/1-1YmCW38BaFg3UC_fOlPJkCryD90pw5T/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 mt-2 px-4 py-3 text-white bg-indigo-600 rounded-lg font-medium"
