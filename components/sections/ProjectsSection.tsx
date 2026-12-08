@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Star } from "lucide-react";
-import { FadeInUp, StaggerContainer, StaggerItem } from "@/components/ui/FadeIn";
+import { Github, ExternalLink } from "lucide-react";
+import { FadeInUp } from "@/components/ui/FadeIn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import Image from "next/image";
 
@@ -18,6 +18,30 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    name: "ShohorOS",
+    tagline: "Smart City Management Platform",
+    description:
+      "ShohorOS is a full-stack smart city management platform that enables citizens to report urban issues while connecting city authorities, contractors, and inspectors through role-based workflows, project auctions, real-time notifications, and transparent project monitoring.",
+    tech: ["Next.js", "Express.js", "TypeScript", "MongoDB", "Redis", "Socket.IO", "Docker", "Kubernetes", "Nginx", "k6"],
+    github: "https://github.com/Foridul35962/ShohorOS",
+    demo: "https://shohoros.vercel.app/",
+    featured: true,
+    gradient: "from-violet-500/10 via-purple-500/5 to-indigo-500/10",
+    accentColor: "text-violet-400",
+  },
+  {
+    name: "AgriLink",
+    tagline: "Agricultural Supply Chain Marketplace",
+    description:
+      "AgriLink is a full-stack agricultural marketplace connecting farmers, wholesalers (aratdars), and retailers through role-based commerce workflows, bulk inventory management, secure authentication, SMS OTP verification, and Redis-powered caching.",
+    tech: ["Next.js", "Express.js", "TypeScript", "MongoDB", "Redis", "Cloudinary", "Brevo", "Docker", "JWT"],
+    github: "https://github.com/Foridul35962/AgriLink",
+    demo: "https://agri-link-puce.vercel.app/",
+    featured: true,
+    gradient: "from-green-500/10 via-emerald-500/5 to-lime-500/10",
+    accentColor: "text-emerald-400",
+  },
   {
     name: "HealthNexa",
     tagline: "Healthcare Management System",
@@ -74,19 +98,18 @@ function FeaturedProjectCard({ project }: { project: Project }) {
         className={`relative glass rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br ${project.gradient} group`}
       >
         <div className="grid lg:grid-cols-2 gap-0">
-          {/* Image placeholder */}
+          {/* Media */}
           <div className="relative h-64 lg:h-80 bg-slate-800/50 flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-slate-700/30 to-slate-900/50" />
-            {/* Replace with actual screenshot */}
             <div className="relative h-full w-full flex items-center justify-center overflow-hidden">
-              {/* Image */}
-              <Image
-                src="/HealthNexa.png"
-                alt={project.name}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-                className="object-fill group-hover:scale-105 transition-transform duration-300"
+              <video
+                src="https://res.cloudinary.com/dwkru7qog/video/upload/v1796710278/Screen-Recording.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
             {/* Tech overlay */}
@@ -150,9 +173,15 @@ function FeaturedProjectCard({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <StaggerItem>
+    <motion.div
+      className="h-full"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+    >
       <motion.div
         whileHover={{ scale: 1.03, y: -6 }}
         transition={{ duration: 0.2 }}
@@ -166,8 +195,7 @@ function ProjectCard({ project }: { project: Project }) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover group-hover:scale-105 transition-transform duration-300"
           />
-
-          {/* dark overlay for premium look */}
+          {/* dark overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
         </div>
 
@@ -222,7 +250,7 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         </div>
       </motion.div>
-    </StaggerItem>
+    </motion.div>
   );
 }
 
@@ -244,11 +272,11 @@ export default function ProjectsSection() {
           <FeaturedProjectCard project={featured} />
 
           {/* Grid */}
-          <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
-            {rest.map((project) => (
-              <ProjectCard key={project.name} project={project} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {rest.map((project, i) => (
+              <ProjectCard key={project.name} project={project} index={i} />
             ))}
-          </StaggerContainer>
+          </div>
         </div>
       </div>
     </section>
